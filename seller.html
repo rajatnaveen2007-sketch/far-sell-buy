@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Seller Portal - Local Farmer Market</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#16143f;--card:rgba(255,255,255,.08);--ink:#ffffff;--mute:#c9c6e6;--line:rgba(255,255,255,.2);--accent:#ffb81c;--on:#2a1a00;--sun:#e8456b;--teal:#2ec4a0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Poppins',system-ui,sans-serif}
+.awning{height:34px;background:repeating-linear-gradient(90deg,var(--accent) 0 40px,var(--sun) 40px 80px);-webkit-mask:radial-gradient(20px at 20px 14px,#000 98%,#0000) 0 100%/40px 100%,linear-gradient(#000 0 0) top/100% 15px no-repeat;mask:radial-gradient(20px at 20px 14px,#000 98%,#0000) 0 100%/40px 100%,linear-gradient(#000 0 0) top/100% 15px no-repeat}
+.wrap{max-width:860px;margin:auto;padding:20px 16px 96px}
+h1,h2,h3{font-family:'Poppins',system-ui,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(2rem,7vw,3.4rem);font-weight:800}h3{font-size:1.25rem}
+p{margin:6px 0;color:var(--mute)}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0;border-bottom:2px solid var(--line);padding-bottom:10px}
+nav a{padding:6px 14px;border-radius:20px;color:var(--ink);text-decoration:none}
+nav a[aria-current]{background:var(--ink);color:var(--bg)}
+input,select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 12px;max-width:100%}
+button{cursor:pointer}button.main{background:var(--accent);color:var(--on);border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.bar input{flex:1;min-width:180px}
+.row{background:var(--card);border-left:6px solid var(--accent);padding:14px 16px;margin-bottom:10px;border-radius:4px 10px 10px 4px}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin:12px 0 20px}
+nav[hidden]{display:none}.sides{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}.sides a{text-align:center;padding:12px;border:2px solid var(--accent);border-radius:8px;color:var(--ink);text-decoration:none;font-weight:700}.sides a[aria-current]{background:var(--accent);color:var(--on)}
+.tag{display:inline-block;background:var(--sun);color:#3a2a00;font:700 .72rem system-ui,sans-serif;padding:2px 8px;border-radius:20px;vertical-align:middle;margin-left:6px}.stats{margin-top:14px;padding:10px 14px;background:var(--ink);color:var(--bg);border-radius:8px;font-weight:600}.basket{margin-top:26px}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .45s ease,transform .45s ease}.rv.in{opacity:1;transform:none}
+#cowbar{position:fixed;left:0;right:0;bottom:env(safe-area-inset-bottom,0px);height:46px;pointer-events:none;z-index:20}
+#cowbar::before{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:#8fc16f}
+#cowbar::after{content:"";position:absolute;left:0;bottom:0;height:10px;width:var(--p,0%);background:#3f7d2b}
+#cow{position:absolute;left:0;bottom:6px;font-size:34px;line-height:1;will-change:transform}
+#cow span{display:inline-block;transform:scaleX(var(--f,-1))}
+#cow.walking span{animation:walk .35s ease-in-out infinite}
+@keyframes walk{0%,100%{transform:scaleX(var(--f,-1)) translateY(0) rotate(-4deg)}50%{transform:scaleX(var(--f,-1)) translateY(-6px) rotate(4deg)}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}#cow.walking span{animation:none}}
+.toast{position:fixed;left:50%;bottom:calc(64px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;z-index:30;max-width:90%}
+body{background:radial-gradient(900px 520px at 12% -5%,#4a34a8 0%,transparent 60%),radial-gradient(700px 520px at 98% 18%,#6a2a8c 0%,transparent 55%),#16143f;background-attachment:fixed;min-height:100vh}
+.chip{display:inline-block;margin-top:14px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--line);color:var(--accent);font-weight:600;font-size:.8rem}
+h1{margin-top:12px}.hl{color:var(--accent)}
+.row{border:1px solid rgba(255,255,255,.16);border-left:6px solid var(--accent);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.28);backdrop-filter:blur(10px)}
+.row:nth-child(3n+2){border-left-color:var(--teal)}.row:nth-child(3n+3){border-left-color:var(--sun)}
+input,select,button{border-radius:12px;background:rgba(255,255,255,.08)}button{border-radius:999px;padding:9px 18px;font-weight:600}
+button.main{background:var(--accent);color:var(--on);border-color:var(--accent);font-weight:700;box-shadow:0 6px 20px rgba(255,184,28,.3)}
+nav a[aria-current]{background:var(--accent);color:var(--on);font-weight:700}
+.stats{background:rgba(255,255,255,.1);color:var(--ink);border:1px solid var(--line);backdrop-filter:blur(10px)}
+.sides a{color:var(--ink);border-radius:999px}.sides a[aria-current]{background:var(--accent);color:var(--on);border-color:var(--accent)}
+.tag{background:var(--accent);color:var(--on)}
+th{color:var(--accent)}td button{padding:6px 12px}td,th{padding:9px 6px}
+.authbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px;margin-top:14px}
+.seg{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}.seg button[aria-pressed="true"]{background:var(--accent);color:var(--on);border-color:var(--accent)}
+.authcard{max-width:460px}.authcard form{grid-template-columns:1fr}.authcard a{color:var(--accent)}
+.swap{margin-top:14px}.swap a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="awning" aria-hidden="true"></div>
+<main class="wrap">
+<span class="chip">Seller portal · Manage your stall</span>
+<h1>Local Farmer Market <span class="hl">Seller Portal</span></h1>
+<p>Manage your produce, farmer details, market addresses and incoming orders.</p>
+<div class="authbar" id="auth"></div>
+<div class="stats" id="stats"></div>
+<p class="swap">Buying fresh produce? <a href="/">Go to the buyer site</a></p>
+<nav id="sellNav" aria-label="Seller"><a href="#manage">My produce</a><a href="#sellers">Farmer details</a><a href="#stalls">Market addresses</a><a href="#incoming">Orders</a></nav>
+<section id="view" aria-live="polite"></section>
+</main>
+<div id="cowbar" aria-hidden="true"><div id="cow"><span>🐄</span></div></div>
+<script>
+const MODE="seller";
+let markets=[],farmers=[],items=[],basket={},lastOrder=0,editF=-1,editM=-1,delF=-1,cur,orderList=[],rid=0,user=null,authRole=MODE,returnTo="";
+const days=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+const sellerTabs=["manage","sellers","stalls","incoming"];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const tok=()=>{try{return localStorage.getItem("fm-token-"+MODE)||""}catch(e){return""}};
+const setTok=t=>{try{localStorage.setItem("fm-token-"+MODE,t)}catch(e){}};
+const clearTok=()=>{try{localStorage.removeItem("fm-token-"+MODE)}catch(e){}};
+function go(h){if(location.hash==="#"+h)render();else location.hash=h}
+function toast(m){const t=document.createElement("div");t.className="toast";t.setAttribute("role","status");t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),3500)}
+async function api(path,method="GET",body){
+ const headers={"Content-Type":"application/json"};if(tok())headers.Authorization="Bearer "+tok();
+ const r=await fetch("/api"+path,{method,headers,body:body?JSON.stringify(body):undefined});
+ const j=await r.json().catch(()=>({}));
+ if(!r.ok){const e=new Error(j.error||"Request failed");e.status=r.status;throw e}
+ return j}
+async function run(fn){try{await fn()}catch(e){if(e.status===401){clearTok();user=null}toast(e.message==="Failed to fetch"?"Cannot reach the server":e.message);render()}}
+async function loadUser(){user=null;if(!tok())return;try{user=await api("/me")}catch(e){if(e.status===401)clearTok()}}
+function drawAuth(){$("#auth").innerHTML=user?`<span>Hi, ${esc(user.name)} <span class="tag">${esc(user.role)}</span></span> <button data-auth="logout">Log out</button>`:`<button data-auth="login">Log in</button> <button class="main" data-auth="signup">Sign up</button>`}
+$("#auth").onclick=e=>{const b=e.target.closest("[data-auth]");if(!b)return;const a=b.dataset.auth;
+ if(a==="logout")run(async()=>{await api("/logout","POST");clearTok();user=null;basket={};go(MODE==="seller"?"login":"markets")});else{returnTo="";go(a)}};
+
+const best=i=>{const g=items.filter(x=>x.p.toLowerCase()===i.p.toLowerCase()&&x.u===i.u);return g.length>1&&i.c===Math.min(...g.map(x=>x.c))?' <span class="tag">Best price</span>':""};
+const pickup=n=>{const f=farmers.find(x=>x.n===n),m=f&&markets.find(x=>x.n===f.m);return m?" at "+esc(m.n)+" ("+m.d.join(" or ")+", "+m.h+")":""};
+function table(list,manage){return list.length?`<div class="scroll"><table><tr><th>Produce</th><th>Price</th><th>Quantity</th><th>Farmer</th><th></th></tr>${list.map(i=>`<tr><td>${esc(i.p)}${best(i)}</td><td>$${Number(i.c).toFixed(2)} / ${esc(i.u)}</td><td>${esc(i.n)}</td><td>${esc(i.f)}</td>${manage?`<td><button data-del="${i.id}">Remove</button></td>`:`<td><button data-add="${i.id}">Add</button></td>`}</tr>`).join("")}</table></div>`:"<p>No produce matches. Try another search.</p>"}
+function drawBasket(){const el=$("#basket");if(!el)return;
+ const rows=Object.entries(basket).map(([k,q])=>{const i=items.find(x=>x.id===+k);return i&&{i,q}}).filter(Boolean);
+ if(!rows.length){el.innerHTML="<h2>Your basket</h2><p>Press Add on a product to build an order with a running total.</p>";return}
+ const tot=rows.reduce((s,r)=>s+r.q*r.i.c,0);
+ const form=user&&user.role==="buyer"?`<form data-form="order"><input name="name" required maxlength="40" value="${esc(user.name)}" aria-label="Your name"><input name="phone" required type="tel" maxlength="20" placeholder="Phone number" aria-label="Phone number"><button class="main">Place order</button></form>`:user?`<p>Sellers cannot place orders. Log in with a buyer account.</p>`:`<p>Log in or sign up as a buyer to place your order.</p><button data-go="login">Log in</button> <button class="main" data-go="signup">Sign up</button>`;
+ el.innerHTML="<h2>Your basket</h2>"+rows.map(r=>`<div class="row"><b>${esc(r.i.p)}</b> × ${r.q} = $${(r.q*r.i.c).toFixed(2)}<p>Pick up from ${esc(r.i.f)}${pickup(r.i.f)}</p><button data-rm="${r.i.id}">Remove</button></div>`).join("")+`<h3>Total: $${tot.toFixed(2)}</h3><p>Pay at the stall when you collect.</p>${form} <button data-clear>Clear basket</button>`}
+const addr=i=>i===editM?`<form data-form="market"><input name="a" required value="${esc(markets[i].a)}" aria-label="Market address"><button class="main">Save address</button></form>`:`<p>${esc(markets[i].a)} ${cur==="stalls"?`<button data-act="editM" data-i="${i}">Edit address</button>`:""}</p>`;
+function farmersView(){const x=farmers[editF]||{n:"",a:"",b:"",m:""};
+ $("#view").innerHTML=`<h2>${editF<0?"Add a farmer":"Edit farmer"}</h2><form data-form="farmer"><input name="n" required maxlength="60" placeholder="Farm or farmer name" aria-label="Name" value="${esc(x.n)}"><input name="a" required maxlength="120" placeholder="Address" aria-label="Address" value="${esc(x.a)}"><input name="b" required maxlength="100" placeholder="What they sell" aria-label="What they sell" value="${esc(x.b)}"><select name="m" aria-label="Market">${markets.map(m=>`<option${m.n===x.m?" selected":""}>${esc(m.n)}</option>`).join("")}</select><button class="main">${editF<0?"Add farmer":"Save changes"}</button></form>`+farmers.map((f,i)=>`<article class="row"><h3>${esc(f.n)}</h3><p>${esc(f.a)}</p><p>${esc(f.b)}</p><p>Sells at ${esc(f.m)}</p><button data-act="editF" data-i="${i}">Edit</button> <button data-act="delF" data-i="${i}">${delF===i?"Confirm: remove farmer and their produce":"Remove"}</button></article>`).join("")}
+const acts=(o,s)=>{const nx=s?({Placed:["Confirmed"],Confirmed:["Ready"],Ready:["Collected"]})[o.status]||[]:[];const can=o.status==="Placed"||(s&&(o.status==="Confirmed"||o.status==="Ready"));
+ const b=nx.map(x=>`<button class="main" data-st="${o.id}|${x}">${x==="Ready"?"Mark ready for pickup":x==="Collected"?"Mark collected":"Confirm order"}</button>`);if(can)b.push(`<button data-st="${o.id}|Cancelled">Cancel order</button>`);return b.join(" ")};
+function ordersView(seller){
+ const banner=lastOrder&&!seller?`<div class="row"><h3>Order #${lastOrder} placed</h3><p>Thank you. The farmers will confirm it soon. Pay at the stall when you collect.</p></div>`:"";lastOrder=0;
+ $("#view").innerHTML=banner+`<h2>${seller?"Incoming orders":"My orders"}</h2>`+(orderList.length?orderList.map(o=>`<article class="row"><h3>Order #${o.id} <span class="tag">${esc(o.status)}</span></h3><p>${esc(o.name)}, ${esc(o.phone)} · ${esc(new Date(o.time).toLocaleString())}</p>${o.lines.map(l=>`<p>${l.q} × ${esc(l.p)} ($${(l.q*l.c).toFixed(2)}) from ${esc(l.f)}${pickup(l.f)}</p>`).join("")}<h3>Total $${o.total.toFixed(2)}</h3>${acts(o,seller)}</article>`).join(""):"<p>No orders yet.</p>")}
+function authView(kind){
+ const su=kind==="signup",r=authRole;
+ $("#view").innerHTML=`<div class="authcard"><h2>${su?"Create a "+r+" account":"Log in as "+r}</h2>${returnTo?"<p>Please log in to continue.</p>":""}<form data-form="${kind}">${su?`<input name="name" required maxlength="40" placeholder="Your name" aria-label="Your name" autocomplete="name">`:""}<input name="email" type="email" required maxlength="80" placeholder="Email" aria-label="Email" autocomplete="email"><input name="password" type="password" required minlength="${su?6:1}" maxlength="100" placeholder="Password${su?" (at least 6 characters)":""}" aria-label="Password" autocomplete="${su?"new-password":"current-password"}">${su&&r==="seller"?`<input name="code" required maxlength="60" placeholder="Seller access code" aria-label="Seller access code">`:""}<button class="main">${su?"Sign up":"Log in"} as ${r}</button></form><p>${su?'Already have an account? <a href="#login">Log in</a>':'New here? <a href="#signup">Sign up</a>'}</p></div>`}
+
+async function render(){
+ const my=++rid,h=location.hash.slice(1),v=$("#view");
+ const allowed=MODE==="seller"?["manage","sellers","stalls","incoming","login","signup"]:["markets","produce","farmers","orders","login","signup"];const tab=allowed.includes(h)?h:(MODE==="seller"?"manage":"markets");
+ const selling=sellerTabs.includes(tab);cur=tab;
+ document.querySelectorAll("nav a").forEach(a=>a.hash==="#"+tab?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+ try{
+  ({markets,farmers,items}=await api("/data"));
+  await loadUser();
+  if(my!==rid)return;
+  drawAuth();
+  const today=days[(new Date().getDay()+6)%7];
+  $("#stats").textContent=`Today is ${today}: ${markets.filter(m=>m.d.includes(today)).length} of ${markets.length} markets open · ${farmers.length} farmers · ${items.length} products`;
+  if(tab==="login"||tab==="signup"){if(user){go(user.role==="seller"?"manage":"produce");return}authView(tab);return}
+  if(selling&&(!user||user.role!=="seller")){returnTo=h;go("login");return}
+  if(tab==="orders"){
+   if(!user||user.role!=="buyer"){v.innerHTML=`<h2>My orders</h2><p>Log in with a buyer account to see and track your orders.</p><button data-go="login">Log in</button> <button class="main" data-go="signup">Sign up</button>`;return}
+   orderList=await api("/orders/mine")}
+  if(tab==="incoming")orderList=await api("/orders");
+  if(my!==rid)return;
+  if(tab==="markets"||tab==="stalls"){
+   v.innerHTML=`<div class="bar"><input id="q" placeholder="Search by name or street" aria-label="Search markets"><select id="day" aria-label="Day"><option value="">Any day</option>${days.map(d=>`<option>${d}</option>`).join("")}</select></div><div id="out"></div>`;
+   const f=()=>{const q=$("#q").value.toLowerCase(),d=$("#day").value;const l=markets.filter(m=>(m.n+m.a).toLowerCase().includes(q)&&(!d||m.d.includes(d)));
+    $("#out").innerHTML=l.map(m=>`<article class="row"><h3>${esc(m.n)}${m.d.includes(today)?'<span class="tag">Open today</span>':""}</h3>${addr(markets.indexOf(m))}<p>Open ${m.d.join(" and ")}, ${m.h}</p><p>Farmers: ${esc(farmers.filter(x=>x.m===m.n).map(x=>x.n).join(", ")||"None yet")}</p></article>`).join("")||"<p>No market matches. Try “Any day”.</p>"};
+   $("#q").oninput=$("#day").onchange=f;f()}
+  else if(tab==="produce"){
+   v.innerHTML=`<div class="bar"><input id="q" placeholder="Search produce or farmer" aria-label="Search produce"><select id="sort" aria-label="Sort"><option value="p">Sort by name</option><option value="c">Lowest price first</option></select></div><div id="out"></div><div id="basket" class="basket"></div>`;
+   const f=()=>{const q=$("#q").value.toLowerCase(),k=$("#sort").value;$("#out").innerHTML=table(items.filter(i=>(i.p+i.f).toLowerCase().includes(q)).sort((a,b)=>k==="c"?a.c-b.c:a.p.localeCompare(b.p)));drawBasket()};
+   $("#q").oninput=$("#sort").onchange=f;f()}
+  else if(tab==="farmers")v.innerHTML=farmers.map(x=>`<article class="row"><h3>${esc(x.n)}</h3><p>${esc(x.a)}</p><p>${esc(x.b)}</p><p>Sells at ${esc(x.m)}</p></article>`).join("");
+  else if(tab==="orders"||tab==="incoming")ordersView(tab==="incoming");
+  else if(tab==="sellers")farmersView();
+  else{
+   v.innerHTML=`<h2>Add a produce listing</h2><form data-form="item"><input name="p" required maxlength="40" placeholder="Produce name" aria-label="Produce name"><input name="c" required type="number" min="0.01" step="0.01" placeholder="Price in dollars" aria-label="Price"><input name="n" required type="number" min="0" step="any" placeholder="Quantity available" aria-label="Quantity available"><input name="u" required maxlength="20" placeholder="Unit, such as lb" aria-label="Unit"><select name="f" aria-label="Farmer">${farmers.map(x=>`<option>${esc(x.n)}</option>`).join("")}</select><button class="main">Add listing</button></form>${table(items,true)}`}
+ }catch(e){
+  if(e.status===401){clearTok();user=null;returnTo=h;go("login")}
+  else v.innerHTML="<p>Cannot reach the server. Start it with <b>npm start</b> and open http://localhost:3000</p>"}
+}
+
+$("#view").onclick=e=>{const a=e.target.closest("[data-add],[data-rm],[data-clear],[data-st],[data-del],[data-act],[data-go],[data-role]");if(!a)return;const d=a.dataset;
+ if(d.go){authRole=MODE;returnTo=["produce","orders"].includes(cur)?cur:"";go(d.go);return}
+ if(d.role){authRole=d.role;authView(cur);return}
+ if(d.add!=null){const i=items.find(x=>x.id===+d.add);basket[i.id]=Math.min((basket[i.id]||0)+1,Math.max(i.n,1));drawBasket();return}
+ if(d.rm!=null){delete basket[d.rm];drawBasket();return}
+ if(a.hasAttribute("data-clear")){basket={};drawBasket();return}
+ if(d.st){const[id,s]=d.st.split("|");run(async()=>{if(cur==="incoming")await api(`/orders/${id}/status`,"PUT",{status:s});else await api(`/orders/${id}/cancel`,"PUT",{});render()});return}
+ if(d.del){run(async()=>{await api("/items/"+d.del,"DELETE");render()});return}
+ const i=+d.i;
+ if(d.act==="editM"){editM=i;render()}
+ else if(d.act==="editF"){editF=i;delF=-1;render()}
+ else if(delF!==i){delF=i;render()}
+ else run(async()=>{await api("/farmers/"+farmers[i].id,"DELETE");editF=delF=-1;render()})};
+$("#view").onsubmit=e=>{const t=e.target.dataset.form;if(!t)return;e.preventDefault();const o=Object.fromEntries(new FormData(e.target));
+ run(async()=>{
+  if(t==="login"||t==="signup"){
+   const r=await api("/"+t,"POST",{...o,role:authRole});setTok(r.token);user=r.user;
+   const isS=r.user.role==="seller";let to=returnTo;if(!to||sellerTabs.includes(to)!==isS)to=isS?"manage":"produce";
+   returnTo="";go(to)}
+  else if(t==="order"){const r=await api("/orders","POST",{name:o.name,phone:o.phone,lines:Object.entries(basket).map(([id,q])=>({id:+id,q}))});
+   basket={};lastOrder=r.id;go("orders")}
+  else if(t==="market"){await api("/markets/"+editM,"PUT",{a:o.a});editM=-1;render()}
+  else if(t==="farmer"){if(editF<0)await api("/farmers","POST",o);else await api("/farmers/"+farmers[editF].id,"PUT",o);editF=delF=-1;render()}
+  else if(t==="item"){await api("/items","POST",{...o,c:+o.c,n:+o.n});render()}
+ })};
+addEventListener("hashchange",()=>{editF=editM=delF=-1;render()});render();
+
+const cow=$("#cow");let lastY=scrollY,tick=0,wt;
+function moveCow(){tick=0;const max=document.documentElement.scrollHeight-innerHeight,p=max>0?Math.min(1,Math.max(0,scrollY/max)):0;
+ cow.style.transform=`translateX(${p*(innerWidth-46)}px)`;$("#cowbar").style.setProperty("--p",p*100+"%");
+ if(scrollY!==lastY){cow.style.setProperty("--f",scrollY>lastY?-1:1);cow.classList.add("walking");clearTimeout(wt);wt=setTimeout(()=>cow.classList.remove("walking"),160)}lastY=scrollY}
+addEventListener("scroll",()=>{if(!tick)tick=requestAnimationFrame(moveCow)},{passive:true});addEventListener("resize",moveCow);moveCow();
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.1});
+const rv=()=>document.querySelectorAll("#view .row:not(.rv),#view .basket:not(.rv)").forEach(n=>{n.classList.add("rv");io.observe(n)});
+new MutationObserver(rv).observe($("#view"),{childList:true,subtree:true});rv();
+</script>
+</body>
+</html>
